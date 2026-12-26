@@ -2,7 +2,7 @@
 
 把四格原画剪成有节奏的国风短片。用曝光表决定何时睁眼、何时换姿势，再给前景、相机和音乐各自安排时间。适合多图混剪、人物小传与动态漫。
 
-**[下载 Skill ZIP](https://github.com/shinystar09/guofeng-2d-mv-classic/releases/download/v1.0.0/guofeng-2d-mv-classic.zip)**　·　[60 fps 横屏样片](https://github.com/shinystar09/guofeng-2d-mv-classic/releases/download/v1.0.0/yanhui-wide.mp4)　·　[直立长屏](https://github.com/shinystar09/guofeng-2d-mv-classic/releases/download/v1.0.0/yanhui-long.mp4)　·　[旋转横看](https://github.com/shinystar09/guofeng-2d-mv-classic/releases/download/v1.0.0/yanhui-clockwise.mp4)　·　[另一套 · 人物表演版](https://github.com/shinystar09/guofeng-2d-mv)
+**[下载 Skill ZIP](https://github.com/shinystar09/guofeng-2d-mv-classic/releases/download/v1.0.1/guofeng-2d-mv-classic.zip)**　·　[60 fps 横屏样片](https://github.com/shinystar09/guofeng-2d-mv-classic/releases/download/v1.0.1/yanhui-wide.mp4)　·　[直立长屏](https://github.com/shinystar09/guofeng-2d-mv-classic/releases/download/v1.0.1/yanhui-long.mp4)　·　[旋转横看](https://github.com/shinystar09/guofeng-2d-mv-classic/releases/download/v1.0.1/yanhui-clockwise.mp4)　·　[另一套 · 人物表演版](https://github.com/shinystar09/guofeng-2d-mv)
 
 ![燕回 · 原画剪辑版动态预览](docs/preview.webp)
 
@@ -22,14 +22,14 @@
 准备 Python 3.10 或以上，建议先启用独立虚拟环境。无需独立显卡。优先使用 PATH 中有 libx264 与 AAC 的 FFmpeg，未找到时使用 imageio-ffmpeg。示例包含所需的原画和参数，无需模型密钥。在 Windows 上完成了 H.264、音频、帧序与顺时针旋转测试。
 
 ```shell
-git clone --depth 1 --branch v1.0.0 https://github.com/shinystar09/guofeng-2d-mv-classic.git
+git clone --depth 1 --branch v1.0.1 https://github.com/shinystar09/guofeng-2d-mv-classic.git
 cd guofeng-2d-mv-classic/skills/guofeng-2d-mv-classic
 python -m pip install -r scripts/requirements.txt
 python -X utf8 -B scripts/selftest.py
 python -X utf8 -B scripts/demo.py my-take --view wide
 ```
 
-打开 `my-take/demo.mp4`。`exposures.csv` 可按帧回查用图，`captions.srt` 是外置字幕，`check.json` 是解码记录。 每次运行示例请换一个输出目录，防止覆盖改好的镜头。只想复制模板可运行 `python scripts/demo.py my-project --prepare`。
+打开 `my-take/demo.mp4`。`exposures.csv` 可按帧回查用图，`captions.srt` 是外置字幕，`check.json` 是解码记录。每次运行示例请换一个输出目录，防止覆盖改好的镜头。只想复制模板可运行 `python scripts/demo.py my-project --prepare`。
 
 | `--view` | 文件尺寸 | 用法 |
 | --- | --- | --- |
@@ -41,7 +41,7 @@ python -X utf8 -B scripts/demo.py my-take --view wide
 
 ## 安装到 Codex
 
-从 [Release](https://github.com/shinystar09/guofeng-2d-mv-classic/releases/tag/v1.0.0) 下载 `guofeng-2d-mv-classic.zip`，解压后把名为 `guofeng-2d-mv-classic` 的整层文件夹放入 `$CODEX_HOME/skills/`。未设置 CODEX_HOME 时使用 `~/.codex/skills/`。已有同名技能时先保留自己的修改。安装后重新启动 Codex，在新对话中试试下面的请求。
+从 [Release](https://github.com/shinystar09/guofeng-2d-mv-classic/releases/tag/v1.0.1) 下载 `guofeng-2d-mv-classic.zip`，解压后把名为 `guofeng-2d-mv-classic` 的整层文件夹放入 `$CODEX_HOME/skills/`。未设置 CODEX_HOME 时使用 `~/.codex/skills/`。已有同名技能时先保留自己的修改。安装后重新启动 Codex，在新对话中试试下面的请求。
 
 > 使用 $guofeng-2d-mv-classic 把四格动作图剪成一段 60 帧国风短片。第一个镜头保留闭眼的停顿，出手后切远景。输出横屏、直立长屏和逐帧曝光表。
 

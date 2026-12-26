@@ -18,7 +18,8 @@ def verify(edit, path, mute=False):
     total = 0
     with av.open(str(path)) as src:
         video = src.streams.video[0]
-        if (video.width, video.height) != edit.size or video.average_rate != edit.fps:
+        codec = video.codec_context
+        if (codec.width, codec.height) != edit.size or video.average_rate != edit.fps:
             errors.append("Unexpected frame rate or size")
         for i, f in enumerate(src.decode(video=0)):
             total += 1
@@ -46,13 +47,14 @@ def verify(edit, path, mute=False):
             for f in src.decode(audio=0):
                 samples += f.samples
                 peak = max(peak, float(np.max(np.abs(f.to_ndarray()))))
-            audio_sec = samples / stream.rate
+            rate = stream.codec_context.sample_rate
+            audio_sec = samples / rate
             offset = float((stream.start_time or 0) * stream.time_base)
             if (
                 peak < 1e-6
                 or abs(offset) > 1 / edit.fps
                 or abs(audio_sec - edit.total / edit.fps)
-                > max(1 / edit.fps, 1024 / stream.rate) + 0.001
+                > max(1 / edit.fps, 1024 / rate) + 0.001
             ):
                 errors.append("Silent track or timing mismatch")
     h = sha256()
