@@ -1,0 +1,4 @@
+interface:
+  display_name: "国风 2D 动画 MV · 原画剪辑版"
+  short_description: "用分格原画、变速曝光、运镜与卡点制作横屏和长屏国风动画短片"
+  default_prompt: "使用 $guofeng-2d-mv-classic 把我的多姿势原画剪成一段国风 MV，先排曝光表，再输出两个画幅。"
